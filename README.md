@@ -1,0 +1,84 @@
+# Hamza Berrahou El Badmoussi
+
+Telematics Engineering student at UPCT. I work on network security, Internet
+measurement, and signal processing, and I like the part of the job that comes
+after the demo: reproducible runs, tests that mean something, and documentation
+that states where a model stops being true.
+
+Most of what is here answers one concrete question with a small, complete system
+rather than a framework.
+
+## Selected work
+
+### [internet-observatory](https://github.com/poppy53l/internet-observatory)
+
+Do Spanish institutions actually enforce email authentication?
+
+A reproducible measurement of SPF, DMARC, DKIM, and MX for a fixed population of
+domains, resolved over DNS-over-HTTPS. The tool is the means; the snapshot is the
+product. Each run is committed with its method, so the next snapshot can be
+compared with the previous one instead of being a one-off.
+
+The first snapshot covers 78 domains: mean score 73.7/100, 35% at `p=reject`,
+26 still in monitor-only mode, and four with no DMARC record at all.
+
+`Python` · `DNS` · `measurement` · `Internet governance`
+
+### [acl-policy-checker](https://github.com/poppy53l/acl-policy-checker)
+
+Comparing what router ACLs do with what the security policy intended.
+
+A policy-as-code checker that models a routed network, evaluates every host pair
+and service through the ingress and egress ACL path, and classifies each result
+as a hole (`VIOLATION`) or a broken service (`OUTAGE`). Every finding names the
+exact ACL line that decided it.
+
+100 flows per configuration, 84 tests, 94% branch coverage, CI on Python
+3.10–3.12, installable CLI, text and JSON output.
+
+`Python` · `network security` · `Cisco` · `policy-as-code`
+
+### [dns-anomaly-detector](https://github.com/poppy53l/dns-anomaly-detector)
+
+What does malicious DNS traffic look like when you only have packets?
+
+A passive analyzer that replays `pcap`/`pcapng` captures or listens on a live
+interface, normalizes every DNS message into an event, and runs four independent
+detectors: DGA entropy, tunneling shape, NXDOMAIN ratio, and beaconing
+regularity. Findings carry a 0–100 severity score.
+
+`Python` · `DNS` · `Scapy` · `detection`
+
+### [detector-pulse-filter-sim](https://github.com/poppy53l/detector-pulse-filter-sim)
+
+How much can a simple filter improve a pulse measurement — and what does it cost?
+
+A reproducible simulation of filter families recovering a detector-like pulse
+from additive noise, scoring each one on peak height and timing accuracy. All
+signals are synthetic and the repository says so on the first screen.
+
+`Python` · `NumPy` · `signal processing` · `simulation`
+
+## Working on
+
+The observatory is the long-running thread: new snapshots at a fixed cadence,
+then DNSSEC and RPKI modules on the same data model, so that posture can be
+tracked over time rather than described once.
+
+## How I work
+
+- **Reproducible over impressive.** Deterministic output, no timestamps in
+  reports, inputs committed next to results.
+- **Test the claim, not the function.** Scenario suites that would fail if the
+  documented result changed.
+- **Say where the model stops.** Each repository has a limitations section, and
+  it is meant to be read.
+
+## Toolbox
+
+`Python` · `pytest` · `GitHub Actions` · `Linux` · `Git` · `DNS` · `Scapy` ·
+`NumPy` · `Matplotlib` · `Cisco-style ACLs`
+
+## Contact
+
+The best way to reach me is a GitHub issue or a message on this profile.
