@@ -1,9 +1,8 @@
 # Hamza Berrahou El Badmoussi
 
-Telematics Engineering student at UPCT. I work on network security, Internet
-measurement, and signal processing, and I like the part of the job that comes
-after the demo: reproducible runs, tests that mean something, and documentation
-that states where a model stops being true.
+I work on network security, Internet measurement, and signal processing, and I
+like the part of the job that comes after the demo: reproducible runs, tests that
+mean something, and documentation that states where a model stops being true.
 
 Most of what is here answers one concrete question with a small, complete system
 rather than a framework.
