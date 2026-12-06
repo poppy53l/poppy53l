@@ -55,7 +55,8 @@ The analyzer is still there; the trade-off is the result.
 How much can a simple filter improve a pulse measurement — and what does it cost?
 
 A reproducible simulation of filter families recovering a detector-like pulse
-from additive noise, scoring each one on peak height and timing accuracy. All
+from additive noise, scoring each one on peak height and timing accuracy. A
+matched-filter baseline shows where the simple smoothers stop being optimal. All
 signals are synthetic and the repository says so on the first screen.
 
 `Python` · `NumPy` · `signal processing` · `simulation`
