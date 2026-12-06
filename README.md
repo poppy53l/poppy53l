@@ -81,4 +81,4 @@ tracked over time rather than described once.
 
 ## Contact
 
-The best way to reach me is a GitHub issue or a message on this profile.
+The best way to reach me is an issue on any of the repositories above.
