@@ -29,11 +29,12 @@ The first snapshot covers 78 domains: mean score 73.7/100, 35% at `p=reject`,
 Comparing what router ACLs do with what the security policy intended.
 
 A policy-as-code checker that models a routed network, evaluates every host pair
-and service through the ingress and egress ACL path, and classifies each result
-as a hole (`VIOLATION`) or a broken service (`OUTAGE`). Every finding names the
-exact ACL line that decided it.
+and service through the ingress and egress ACL path, then checks the reply
+direction for TCP and ICMP, and classifies each result as a hole (`VIOLATION`)
+or a broken service (`OUTAGE`). Every finding names the exact ACL line that
+decided it.
 
-100 flows per configuration, 84 tests, 94% branch coverage, CI on Python
+100 conversations per configuration, 106 tests, 94% branch coverage, CI on Python
 3.10–3.12, installable CLI, text and JSON output.
 
 `Python` · `network security` · `Cisco` · `policy-as-code`
