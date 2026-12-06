@@ -38,16 +38,17 @@ exact ACL line that decided it.
 
 `Python` · `network security` · `Cisco` · `policy-as-code`
 
-### [dns-anomaly-detector](https://github.com/poppy53l/dns-anomaly-detector)
+### [dns-detector-audit](https://github.com/poppy53l/dns-detector-audit)
 
-What does malicious DNS traffic look like when you only have packets?
+Do DNS detectors survive real traffic?
 
-A passive analyzer that replays `pcap`/`pcapng` captures or listens on a live
-interface, normalizes every DNS message into an event, and runs four independent
-detectors: DGA entropy, tunneling shape, NXDOMAIN ratio, and beaconing
-regularity. Findings carry a 0–100 severity score.
+An audit of two shipped name heuristics — DGA entropy and tunneling shape — run
+over 49,999 real query names. At the defaults, one name in 15 alerts. Calibrating
+both to a 1% alert budget removes 90% of those alerts, but DGA recall falls from
+74.9% to 13.3% and tunnel recall from 96.9% to 52.7% on a labelled stress set.
+The analyzer is still there; the trade-off is the result.
 
-`Python` · `DNS` · `Scapy` · `detection`
+`Python` · `DNS` · `measurement` · `alert calibration`
 
 ### [detector-pulse-filter-sim](https://github.com/poppy53l/detector-pulse-filter-sim)
 
