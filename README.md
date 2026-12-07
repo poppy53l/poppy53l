@@ -11,15 +11,18 @@ rather than a framework.
 
 ### [internet-observatory](https://github.com/poppy53l/internet-observatory)
 
-Do Spanish institutions actually enforce email authentication?
+How do 78 Spanish domains configure email authentication?
 
-A reproducible measurement of SPF, DMARC, DKIM, and MX for a fixed population of
-domains, resolved over DNS-over-HTTPS. The tool is the means; the snapshot is the
-product. Each run is committed with its method, so the next snapshot can be
-compared with the previous one instead of being a one-off.
+A reproducible measurement of SPF, DMARC, DKIM, and MX for a fixed, named
+population of 78 domains, resolved over DNS-over-HTTPS. The tool is the means;
+the snapshot is the product. Each run is committed with its method and a
+validated population grouping, so the next snapshot can be compared with the
+previous one instead of being a one-off.
 
-The first snapshot covers 78 domains: mean score 73.7/100, 35% at `p=reject`,
-26 still in monitor-only mode, and four with no DMARC record at all.
+27 of 78 domains (35%; 95% CI 25-46%) publish DMARC at `p=reject`. The aggregate
+hides a split: critical services are at 71%, universities at 20%, and public
+administrations at 12%. Every share carries a Wilson interval, and the report
+states that the list is a convenience sample, not a national estimate.
 
 `Python` · `DNS` · `measurement` · `Internet governance`
 
@@ -69,8 +72,8 @@ tracked over time rather than described once.
 
 ## How I work
 
-- **Reproducible over impressive.** Deterministic output, no timestamps in
-  reports, inputs committed next to results.
+- **Reproducible over impressive.** Deterministic output, collection times stored
+  with the data, inputs committed next to results.
 - **Test the claim, not the function.** Scenario suites that would fail if the
   documented result changed.
 - **Say where the model stops.** Each repository has a limitations section, and
