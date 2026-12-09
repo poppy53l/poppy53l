@@ -11,13 +11,14 @@ rather than a framework.
 
 ### [internet-observatory](https://github.com/poppy53l/internet-observatory)
 
-How do 78 Spanish domains configure email authentication?
+Reproducible measurement of published email authentication settings across 78
+Spanish domains.
 
-A reproducible measurement of SPF, DMARC, DKIM, and MX for a fixed, named
-population of 78 domains, resolved over DNS-over-HTTPS. The tool is the means;
-the snapshot is the product. Each run is committed with its method and a
-validated population grouping, so the next snapshot can be compared with the
-previous one instead of being a one-off.
+A fixed, named population of 78 domains, resolved over DNS-over-HTTPS, with SPF,
+DMARC, DKIM, and MX collected into committed snapshots. The tool is the means;
+the snapshot is the product. Each run stores its method and a validated
+population grouping, so the next snapshot can be compared with the previous one
+instead of being a one-off.
 
 27 of 78 domains (35%; 95% CI 25-46%) publish DMARC at `p=reject`. The aggregate
 hides a split: critical services are at 71%, universities at 20%, and public
@@ -26,9 +27,31 @@ states that the list is a convenience sample, not a national estimate.
 
 `Python` · `DNS` · `measurement` · `Internet governance`
 
+### [security-triage-agent](https://github.com/poppy53l/security-triage-agent)
+
+Rule-based log triage that cites evidence and documents what it got right and
+wrong on a separate test dataset.
+
+A local, read-only triage agent that reads authentication and cloud activity
+logs, correlates related findings into incidents, and proposes response actions.
+Every finding cites event ids and maps to ATT&CK techniques; critical actions
+require explicit approval; the executor is simulated; and every decision is
+written to a hash-chained audit log that verifies offline.
+
+On a separate 28-event holdout that was not used for tuning, the unchanged rules
+got 4 findings right, produced 1 false alarm on a legitimate bulk export, and
+missed 1 low-volume spray pattern (80% precision, 80% recall). Two unrelated
+incidents involving the same account and address stayed separate. The README
+shows the expected-versus-actual table instead of hiding the failure.
+
+175 tests, 97% branch coverage, CI on Python 3.11–3.12.
+
+`Python` · `incident response` · `detection engineering` · `audit`
+
 ### [acl-policy-checker](https://github.com/poppy53l/acl-policy-checker)
 
-Comparing what router ACLs do with what the security policy intended.
+Compares intended network policy with simulated router behavior and identifies
+the ACL rule behind a mismatch.
 
 A policy-as-code checker that models a routed network, evaluates every host pair
 and service through the ingress and egress ACL path, then checks the reply
@@ -41,26 +64,17 @@ decided it.
 
 `Python` · `network security` · `Cisco` · `policy-as-code`
 
-### [dns-detector-audit](https://github.com/poppy53l/dns-detector-audit)
-
-Do DNS detectors survive real traffic?
-
-An audit of two shipped name heuristics — DGA entropy and tunneling shape — run
-over 49,999 real query names. At the defaults, one name in 15 alerts. Calibrating
-both to a 1% alert budget removes 90% of those alerts, but DGA recall falls from
-74.9% to 13.3% and tunnel recall from 96.9% to 52.7% on a labelled stress set.
-The analyzer is still there; the trade-off is the result.
-
-`Python` · `DNS` · `measurement` · `alert calibration`
-
 ### [detector-pulse-filter-sim](https://github.com/poppy53l/detector-pulse-filter-sim)
 
-How much can a simple filter improve a pulse measurement — and what does it cost?
+Compares how filters reduce noise while affecting peak height and timing in
+synthetic detector pulses.
 
 A reproducible simulation of filter families recovering a detector-like pulse
 from additive noise, scoring each one on peak height and timing accuracy. A
 matched-filter baseline shows where the simple smoothers stop being optimal. All
 signals are synthetic and the repository says so on the first screen.
+
+33 tests, committed metrics, and figures generated from the same code.
 
 `Python` · `NumPy` · `signal processing` · `simulation`
 
